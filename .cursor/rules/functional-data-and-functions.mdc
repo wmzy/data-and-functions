@@ -1,0 +1,37 @@
+---
+description: 函数式范式 — 纯数据 + 模块级函数（禁止 class、禁止 obj.method）
+alwaysApply: true
+---
+
+# 函数式范式：数据 + 函数
+
+完整约束见项目根目录 **[AGENTS.md](../../AGENTS.md)**。以下为执行摘要，冲突时以 AGENTS.md 为准。
+
+## 核心
+
+- 纯数据（DTO）+ 模块级 `export function` = 行为
+- 调用：`sayHello(baz)` — **禁止** `baz.sayHello()`
+- 默认范式，除非用户明确要求例外
+
+## 必须
+
+1. **可 tree-shake**：每个能力一个顶层 `export function`
+2. **数据**：`type`；变体用 `_tag`
+3. **创建**：经 `create*` / `make*`；不变量只在构造器内
+4. **封装**：模块级 WeakMap（优先）或 Symbol；私有访问器不 export
+5. **上下文**：第一参数可原地修改、可有副作用；不强制不可变
+6. **多态/错误**：标签联合 + 分发函数；禁止 `class`/`extends`/`instanceof`
+7. **资源**：`connect(conn)` / `close(conn)`，不挂方法
+8. **框架**：仅薄适配层；核心保持 data + functions
+
+## 禁止
+
+`class` · 工厂返回 `{ method() }` · `obj.method()` · export 私有 getter · 深层继承 · 闭包状态挂对象
+
+## 完成前自检
+
+无 class/new · 无 obj.method · 行为具名 export · create* 守不变量 · WeakMap 未泄漏 · 上下文可变更 · `_tag` 多态
+
+## 例外
+
+仅用户明确要求或第三方 API 强制；最小适配 + 说明原因
